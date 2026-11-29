@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tools Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: #123c8c;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+header h1 {
+  font-size: 30px;
+}
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0002;
+}
+.card h2 {
+  color: #123c8c;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+button {
+  background: #123c8c;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.result {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  background: #123c8c;
+  color: white;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smart Tools Hub</h1>
+<p>Free Online Calculators & Useful Tools</p>
+</header>
+
+<div class="container">
+<h2>Our Free Online Tools</h2>
+
+<div class="tools">
+
+<div class="card">
+<h2>Percentage Calculator</h2>
+<input type="number" id="marks" placeholder="Obtained Marks">
+<input type="number" id="total" placeholder="Total Marks">
+<button onclick="percentage()">Calculate</button>
+<div class="result" id="percentResult"></div>
+</div>
+
+<div class="card">
+<h2>Age Calculator</h2>
+<input type="date" id="birth">
+<button onclick="ageCalc()">Calculate Age</button>
+<div class="result" id="ageResult"></div>
+</div>
+
+<div class="card">
+<h2>Word Counter</h2>
+<textarea id="words" placeholder="Write your text here..." oninput="wordCount()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</div>
+
+<div class="card">
+<h2>EMI Calculator</h2>
+<input type="number" id="loan" placeholder="Loan Amount">
+<input type="number" id="rate" placeholder="Interest Rate (%)">
+<input type="number" id="months" placeholder="Months">
+<button onclick="emiCalc()">Calculate EMI</button>
+<div class="result" id="emiResult"></div>
+</div>
+
+<div class="card">
+<h2>Discount Calculator</h2>
+<input type="number" id="price" placeholder="Original Price">
+<input type="number" id="discount" placeholder="Discount (%)">
+<button onclick="discountCalc()">Calculate</button>
+<div class="result" id="discountResult"></div>
+</div>
+
+<div class="card">
+<h2>GST Calculator</h2>
+<input type="number" id="amount" placeholder="Amount">
+<input type="number" id="gst" placeholder="GST Rate (%)">
+<button onclick="gstCalc()">Calculate GST</button>
+<div class="result" id="gstResult"></div>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 Smart Tools Hub</p>
+<p>Free Online Tools for Everyone</p>
+</footer>
+
+<script>
+function show(id,msg) {
+ document.getElementById(id).textContent = msg;
+}
+
+function percentage() {
+ let m = Number(marks.value);
+ let t = Number(total.value);
+ if(t<=0 || m<0 || m>t)
+ return show("percentResult","Enter valid marks");
+ show("percentResult","Percentage: "+(m/t*100).toFixed(2)+"%");
+}
+
+function ageCalc() {
+ let b = birth.value;
+ if(!b) return show("ageResult","Select birth date");
+ let d = new Date(b+"T00:00:00");
+ let today = new Date();
+ if(d>today) return show("ageResult","Invalid date");
+ let y=today.getFullYear()-d.getFullYear();
+ let m=today.getMonth()-d.getMonth();
+ let days=today.getDate()-d.getDate();
+ if(days<0){
+ m--;
+ days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+ }
+ if(m<0){y--;m+=12;}
+ show("ageResult",y+" Years, "+m+" Months, "+days+" Days");
+}
+
+function wordCount() {
+ let s=words.value;
+ let count=s.trim()?s.trim().split(/\s+/).length:0;
+ show("wordResult","Words: "+count+" | Characters: "+s.length);
+}
+
+function emiCalc() {
+ let p=Number(loan.value);
+ let r=Number(rate.value)/1200;
+ let n=Number(months.value);
+ if(p<=0 || n<=0 || r<0)
+ return show("emiResult","Enter valid values");
+ let e=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ show("emiResult","Monthly EMI: ₹"+e.toFixed(2));
+}
+
+function discountCalc() {
+ let p=Number(price.value);
+ let d=Number(discount.value);
+ if(p<=0 || d<0 || d>100)
+ return show("discountResult","Enter valid values");
+ show("discountResult","Final Price: ₹"+(p-p*d/100).toFixed(2));
+}
+
+function gstCalc() {
+ let a=Number(amount.value);
+ let g=Number(gst.value);
+ if(a<=0 || g<0)
+ return show("gstResult","Enter valid values");
+ let tax=a*g/100;
+ show("gstResult","GST: ₹"+tax.toFixed(2)+" | Total: ₹"+(a+tax).toFixed(2));
+}
+</script>
+
+</body>
+</html>
+  
